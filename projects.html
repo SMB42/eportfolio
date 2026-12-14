@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Projects | Shawn Benson</title><link href="style.css" rel="stylesheet"/></head><body><header><nav aria-label="Main navigation"><strong>Shawn Benson</strong><a href="index.html">Home</a><a href="about.html">About</a><a aria-current="page" href="projects.html">Projects</a><a href="resume.html">Resume</a></nav></header><main><div class="eyebrow">Selected academic and independent work</div><h1>Projects</h1><article class="card" id="apartment"><div class="tag">Team project · MySQL / Flask / React</div><h2>Apartment Finder</h2><p>Our three-person team developed an apartment search application. My focus was relational database design and implementation, including table relationships and integrity constraints.</p><figure><div class="diagram"><span>React interface</span> → <span>Flask backend</span> → <span>MySQL database</span></div><figcaption>Conceptual architecture of the application.</figcaption></figure><div class="sample">The database supports apartment listings and amenity relationships. Housing and amenity hierarchies organize related categories.</div><!-- Add an approved application screenshot here. --><h3>Application screenshots</h3><div class="gallery"><figure><a href="assets/apartment-1.webp"><img alt="Search interface and exact matches" loading="lazy" src="assets/apartment-1.webp"/></a><figcaption>Search interface and exact matches</figcaption></figure><figure><a href="assets/apartment-2.webp"><img alt="Amenity filters and matching listings" loading="lazy" src="assets/apartment-2.webp"/></a><figcaption>Amenity filters and matching listings</figcaption></figure><figure><a href="assets/apartment-3.webp"><img alt="Close matches with explanations when no exact result exists" loading="lazy" src="assets/apartment-3.webp"/></a><figcaption>Close matches with explanations when no exact result exists</figcaption></figure></div><h3>Database design</h3><figure><a href="assets/database-diagram.webp"><img alt="ER diagram connecting housing types, properties, apartment units and amenities." loading="lazy" src="assets/database-diagram.webp"/></a><figcaption>ER diagram connecting housing types, properties, apartment units and amenities.</figcaption></figure></article><br/><article class="card" id="security"><div class="tag">Academic team work · CMMC v2</div><h2>Enterprise cybersecurity planning</h2><p>Co-developed three plans for a fictional organization, mapping security requirements to proposed controls and documenting implementation considerations.</p><div class="grid"><section><h3>Identification and authentication</h3><p>Identity management and multifactor authentication.</p></section><section><h3>Awareness and training</h3><p>Employee awareness and role-based training.</p></section><section><h3>AI agent security</h3><p>Least privilege, audit logging and human approval.</p></section></div><!-- Add redacted, approved report excerpts here; retain authorship and AI disclosures. --><p>These are proposed controls for a simulated organization, not deployed production systems. Reports retain original coauthor credits and AI disclosures where present.</p><div class="gallery"><section class="report"><h3>Identification and authentication</h3><p>Maps CMMC identity requirements to proposed identity verification and hardware authentication controls.</p><figure><a href="assets/identity-preview.png"><img alt="Report cover" loading="lazy" src="assets/identity-preview.png"/></a><figcaption>Report cover</figcaption></figure><details><summary>Read report</summary><object data="assets/identity.pdf" height="650" type="application/pdf" width="100%"><p>Open the PDF using the link below.</p></object></details><a href="assets/identity.pdf">Open full report (PDF)</a></section><section class="report"><h3>Awareness and training</h3><p>Proposes role-based training, insider-threat awareness and assessment evidence.</p><figure><a href="assets/awareness-preview.png"><img alt="Report cover" loading="lazy" src="assets/awareness-preview.png"/></a><figcaption>Report cover</figcaption></figure><details><summary>Read report</summary><object data="assets/awareness.pdf" height="650" type="application/pdf" width="100%"><p>Open the PDF using the link below.</p></object></details><a href="assets/awareness.pdf">Open full report (PDF)</a></section><section class="report"><h3>AI agent security</h3><p>Proposes limited agent permissions, human approval and activity logging.</p><figure><a href="assets/ai-security-preview.png"><img alt="Report cover" loading="lazy" src="assets/ai-security-preview.png"/></a><figcaption>Report cover</figcaption></figure><details><summary>Read report</summary><object data="assets/ai-security.pdf" height="650" type="application/pdf" width="100%"><p>Open the PDF using the link below.</p></object></details><a href="assets/ai-security.pdf">Open full report (PDF)</a></section></div></article><br/><article class="card" id="hardware"><div class="tag">Coursework · Arduino / assembly</div><h2>Microcontroller programming</h2><p>In computer organization and architecture, I wrote introductory assembly programs on Arduino and worked with processor registers.</p><figure><div class="diagram"><span>Assembly instructions</span> → <span>Processor registers</span> → <span>Program behavior</span></div><figcaption>Conceptual illustration of low-level programming.</figcaption></figure><!-- Add your own approved code sample here. --><h3>CS 150 lecture examples</h3><p>These examples illustrate material studied in class, not independent firmware projects. Two of the supplied lecture files demonstrate the same XOR swap, so only one is shown.</p><h4>Register arithmetic and branching</h4><p>Adds one repeatedly until the carry flag is set.</p><pre><code>
+     ldi r16, 0xfc
+     mov r7, r16  ;copy the value of r16 to r7
+
+     ;make r6 contain 1
+     eor r6, r6
+     com r6
+     neg r6
+
+cont:
+     add r7, r6
+     brbc 0, cont  ;branch if bit is clear
+
+theend:
+     nop
+     nop
+</code></pre><h4>XOR register swap</h4><p>Uses three exclusive-OR operations to exchange register values without a temporary register.</p><pre><code>     ;ldi r16, 0x03
+     ;ldi r17, 0x09
+;--------------------
+
+     ;0011 r16
+     ;1001 r17
+     ;1010 r16
+
+     ;1001 r17
+     ;1010 r16
+     ;0011 r17
+
+     ;1010 r16
+     ;0011 r17
+     ;1001 r16
+
+;--------------------
+
+     ;0011 r16
+     ;1001 r17
+
+     ;1010
+     ;0011 r16
+
+     ;1001
+     ;1001 r17
+
+     ;0000
+
+;--------------------
+
+
+     eor r0, r0
+     call swapR16andR17
+     ;r16 and r17 should be swapped
+     nop
+
+
+;
+;swaps values of r16 and r17
+;no clobbered registers
+swapR16andR17:
+     eor r16, r17
+     eor r17, r16
+     eor r16, r17
+     ret
+
+     nop
+</code></pre></article><br/><article class="card" id="tracker"><div class="tag">Team project · Bootstrap / web development</div><h2>Student Assignment Tracker</h2><p>Our team developed a web application to help students organize assignments. My contributions included implementing Bootstrap components and improving the frontend design and usability.</p><!-- Add approved dashboard and assignment form screenshots here. --><div class="gallery"><figure><a href="assets/tracker-1.webp"><img alt="Landing page and account navigation" loading="lazy" src="assets/tracker-1.webp"/></a><figcaption>Landing page and account navigation</figcaption></figure><figure><a href="assets/tracker-2.webp"><img alt="Dashboard with upcoming assignments (account greeting cropped)" loading="lazy" src="assets/tracker-2.webp"/></a><figcaption>Dashboard with upcoming assignments (account greeting cropped)</figcaption></figure><figure><a href="assets/tracker-3.webp"><img alt="Assignment list, filtering and overdue status implemented by my teammate" loading="lazy" src="assets/tracker-3.webp"/></a><figcaption>Assignment list, filtering and overdue status implemented by my teammate</figcaption></figure></div></article><br/><article class="card" id="writing"><div class="tag">Technical writing</div><h2>Usability study</h2><p>Organized usability research into a white paper and communicated findings through a screencast.</p><!-- Add a redacted report excerpt or approved screencast here. --><p>Finding the Right Answer compares W3Schools and MDN Web Docs across ten information-finding tasks and five usability criteria. My single-user walkthrough reported draft scores of 278/300 and 246/300 respectively; these are not population estimates.</p><figure><a href="assets/usability-results.png"><img alt="Combined results and discussion from page 15 of the white paper." loading="lazy" src="assets/usability-results.png"/></a><figcaption>Combined results and discussion from page 15 of the white paper.</figcaption></figure><section class="report"><h3>Finding the Right Answer</h3><p>Technical Writing II white paper, November 2026.</p><figure><a href="assets/usability-preview.png"><img alt="Report cover" loading="lazy" src="assets/usability-preview.png"/></a><figcaption>Report cover</figcaption></figure><details><summary>Read report</summary><object data="assets/usability.pdf" height="650" type="application/pdf" width="100%"><p>Open the PDF using the link below.</p></object></details><a href="assets/usability.pdf">Open full report (PDF)</a></section><h3>Screencast</h3><p>A companion presentation of the usability findings.</p><iframe allowfullscreen="" class="video" loading="lazy" src="https://go.screenpal.com/player/cOX0Vvn4EYA" title="Usability study screencast"></iframe><p><a href="https://go.screenpal.com/watch/cOX0Vvn4EYA">Watch on ScreenPal</a></p></article></main><footer>Shawn Benson · University of Idaho · Computer Science &amp; Cybersecurity<div class="profile-links" aria-label="Professional profiles"><a href="https://github.com/SMB42">GitHub</a><a href="https://www.linkedin.com/in/shawnmbenson">LinkedIn</a></div></footer></body></html>

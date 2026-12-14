@@ -1,0 +1,1 @@
+Open index.html locally. Publish the contents of this folder to the main branch of a GitHub Pages repository. Review all samples and obtain permission from collaborators and instructors before public posting. ScreenPal requires internet access; a direct link is provided.
